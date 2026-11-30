@@ -1,6 +1,7 @@
 # personal notes
 MyMistakes.txt
 MyLearnings.txt
+*.md
 
 # compiled output
 *.exe
