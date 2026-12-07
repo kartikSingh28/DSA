@@ -14,38 +14,7 @@ Test inputs (n k / stalls):
 #include <bits/stdc++.h>
 using namespace std;
 
-bool check(vector<int> &stalls,int mid,int k){
-    int n=stalls.size();
-    int cows=1;
-    int last_cow=stalls[0];
-    for(int i=1;i<n;i++){
-        if((stalls[i]-last_cow)>=mid){
-            cows++;
-            last_cow=stalls[i];
-        }
-    }
-    if(cows>=k)return true;
-    else return false;
-}
-
 int solve(vector<int> &stalls, int k){
-    int n=stalls.size();
-    sort(stalls.begin(),stalls.end());
-    //search space min distance btw cows>= so maximum min dist is every element in the search space
-    // last True T T T F F F 
-    int lo=1;
-    int hi=stalls[n-1]-stalls[0];
-    int ans=hi;
-    while(lo<=hi){
-        int mid=lo+(hi-lo)/2;
-        if(check(stalls,mid,k)){
-            ans=mid;
-            lo=mid+1;
-        }else{
-            hi=mid-1;
-        }
-    }
-    return ans;
 
 }
 

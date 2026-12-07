@@ -6,3 +6,7 @@ MyLearnings.txt
 # compiled output
 *.exe
 *.class
+
+# private plans (never pushed)
+PRIVATE/
+*.pdf

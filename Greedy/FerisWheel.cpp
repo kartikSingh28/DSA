@@ -2,8 +2,6 @@
 CSES 1090 - Ferris Wheel
 Each gondola carries at most 2 children with total weight <= x. Return the minimum number of gondolas.
 Example: n = 4, x = 10, weights 7 2 3 9 -> 3
-Same as LC 881 Boats to Save People: sort, lightest + heaviest share if they fit, heaviest always goes.
-Time O(n log n) (sort), Space O(1)
 
 Test inputs (n x / weights):
 4 10 / 7 2 3 9     -> 3
@@ -14,20 +12,18 @@ Test inputs (n x / weights):
 using namespace std;
 
 long long solve(vector<long long> &nums,int x){
-    int n=nums.size();
+    int n =nums.size();
     sort(nums.begin(),nums.end());
+    long long gandolas=0;
     int i=0,j=n-1;
-    int curr_wt=0;
-    int gandolas=0;
     while(i<=j){
-        curr_wt=nums[i]+nums[j];
-        if(curr_wt>x){
-            j--;
+        if(nums[i]+nums[j]<=x){
             gandolas++;
-        }else if(curr_wt<=x){
             i++;
             j--;
+        }else{
             gandolas++;
+            j--;
         }
     }
     return gandolas;

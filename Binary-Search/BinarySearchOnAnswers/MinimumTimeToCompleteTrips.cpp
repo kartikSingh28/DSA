@@ -13,22 +13,19 @@ Test inputs (n totalTrips / time):
 #include <bits/stdc++.h>
 using namespace std;
 
-bool check(vector<int> &time,long long mid,long long k){
+bool check(vector<int> &time,long long mid,int t){
     int n=time.size();
-    long long curr_trips=0;
+    long long trips=0;
     for(int i=0;i<n;i++){
-        curr_trips+=mid/time[i];
+        trips+=mid/(long long)time[i];
     }
-    if(curr_trips>=k){
-        return true;
-    }else{
-        return false;
-    }
+    if(trips>=(long long)t)return true;
+    else return false;
+
 }
 
 long long solve(vector<int> &time, long long totalTrips){
     int n=time.size();
-    // max time to complete trips would be slowest bus alone takes to complete all the trips
     long long lo=1,hi=0;
     for(int i=0;i<n;i++){
         hi=max(hi,(long long)time[i]);
@@ -45,7 +42,6 @@ long long solve(vector<int> &time, long long totalTrips){
         }
     }
     return ans;
-
 }
 
 int main(){
